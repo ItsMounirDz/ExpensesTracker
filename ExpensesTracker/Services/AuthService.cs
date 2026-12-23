@@ -1,0 +1,32 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data.SQLite;
+using BCrypt.Net;
+using ExpensesTracker.Data;
+
+namespace ExpensesTracker.Services
+{
+    internal class AuthService
+    {
+        public static bool Login(string username,string password)
+        {
+            using (var connection = DBHelper.GetConnection())
+            {
+                using (var command = new SQLiteCommand("SELECT password from users WHERE username = @username", connection))
+                {
+                    command.Parameters.AddWithValue("@username", username);
+                    SQLiteDataReader reader = command.ExecuteReader();
+                    if (!reader.Read())
+                    {
+                        return false; // User not found
+                    }
+                    string userPassword = reader["password"].ToString();
+                    return BCrypt.Net.BCrypt.Verify(password, userPassword);
+                }
+            }
+        }
+    }
+}
