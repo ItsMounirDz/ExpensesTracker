@@ -16,7 +16,7 @@ namespace ExpensesTracker
         [STAThread]
         static void Main()
         {
-            DBHelper.GetConnection();
+            DBHelper.InitiateDatabase();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             var login = new LoginForm();
@@ -35,8 +35,10 @@ namespace ExpensesTracker
 
                 if (login.ShowDialog() == DialogResult.OK)
                 {
-                    Application.Run(new MainForm());
-                }
+
+               
+                Application.Run(new MainForm());
+            }
         }
     }
 }

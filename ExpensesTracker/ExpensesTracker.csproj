@@ -86,7 +86,16 @@
     <Compile Include="Controls\RoundedTextBox.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Controls\SecondaryButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Data\DBHelper.cs" />
+    <Compile Include="Forms\AddExpenseForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AddExpenseForm.Designer.cs">
+      <DependentUpon>AddExpenseForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -99,11 +108,30 @@
     <Compile Include="Forms\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\ViewExpensesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ViewExpensesForm.Designer.cs">
+      <DependentUpon>ViewExpensesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Category.cs" />
+    <Compile Include="Models\Expense.cs" />
     <Compile Include="Services\AuthService.cs" />
+    <Compile Include="Services\CategoryService.cs" />
+    <Compile Include="Services\ExpenseService.cs" />
     <Compile Include="UI\AppTheme.cs" />
     <Compile Include="UI\NativeMethods.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Forms\AddExpenseForm.resx">
+      <DependentUpon>AddExpenseForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ViewExpensesForm.resx">
+      <DependentUpon>ViewExpensesForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -128,9 +156,7 @@
     <None Include="App.config" />
     <None Include="app.manifest" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Models\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="Data\schema.sql">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

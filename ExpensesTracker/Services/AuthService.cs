@@ -18,13 +18,15 @@ namespace ExpensesTracker.Services
                 using (var command = new SQLiteCommand("SELECT password from users WHERE username = @username", connection))
                 {
                     command.Parameters.AddWithValue("@username", username);
-                    SQLiteDataReader reader = command.ExecuteReader();
-                    if (!reader.Read())
+                    using ( var reader = command.ExecuteReader())
                     {
-                        return false; // User not found
+                        if (!reader.Read())
+                        {
+                            return false; // User not found
+                        }
+                        string userPassword = reader["password"].ToString();
+                        return BCrypt.Net.BCrypt.Verify(password, userPassword);
                     }
-                    string userPassword = reader["password"].ToString();
-                    return BCrypt.Net.BCrypt.Verify(password, userPassword);
                 }
             }
         }
