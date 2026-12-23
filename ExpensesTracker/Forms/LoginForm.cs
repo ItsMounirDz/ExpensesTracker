@@ -34,7 +34,7 @@ namespace ExpensesTracker
         private Label passwordHintLabel;
         private RoundedTextBox usernameBox;
         private RoundedTextBox passwordBox;
-        private RoundedCheckBox rememberCheck;
+        //private RoundedCheckBox rememberCheck;
         private PrimaryButton signInButton;
 
         private bool bannerVisible;
@@ -75,7 +75,7 @@ namespace ExpensesTracker
         /// Optional authentication hook. Return null or an empty string on success,
         /// or a short message to show in the error banner.
         /// </summary>
-        public Func<string, string, bool, Task<string>> SignInHandler { get; set; }
+        public Func<string, string, Task<string>> SignInHandler { get; set; }
 
         protected override CreateParams CreateParams
         {
@@ -130,11 +130,11 @@ namespace ExpensesTracker
                 InputAccessibleName = "Password"
             };
 
-            rememberCheck = new RoundedCheckBox
-            {
-                Text = "Keep me signed in",
-                TabIndex = 2
-            };
+            //rememberCheck = new RoundedCheckBox
+            //{
+            //    Text = "Keep me signed in",
+            //    TabIndex = 2
+            //};
 
             signInButton = new PrimaryButton
             {
@@ -154,7 +154,7 @@ namespace ExpensesTracker
             Controls.Add(passwordLabel);
             Controls.Add(passwordBox);
             Controls.Add(passwordHintLabel);
-            Controls.Add(rememberCheck);
+            //Controls.Add(rememberCheck);
             Controls.Add(signInButton);
             Controls.Add(closeButton);
         }
@@ -207,7 +207,7 @@ namespace ExpensesTracker
             passwordBox.Bounds = new Rectangle(x, S(334f + shift), S(360f), S(48f));
             passwordHintLabel.Bounds = new Rectangle(x, S(386f + shift), S(360f), S(18f));
 
-            rememberCheck.Bounds = new Rectangle(x, S(410f + shift), S(230f), S(28f));
+            // rememberCheck.Bounds = new Rectangle(x, S(410f + shift), S(230f), S(28f));
             signInButton.Bounds = new Rectangle(x, S(454f + shift), S(360f), S(54f));
         }
 
@@ -424,8 +424,8 @@ namespace ExpensesTracker
 
             string username = usernameBox.Text.Trim();
             string password = passwordBox.Text;
-            bool remember = rememberCheck.Checked;
-            Func<string, string, bool, Task<string>> handler = SignInHandler;
+            //bool remember = rememberCheck.Checked;
+            Func<string, string, Task<string>> handler = SignInHandler;
 
             SetBusy(true);
             try
@@ -439,7 +439,7 @@ namespace ExpensesTracker
                     return;
                 }
 
-                string error = await handler(username, password, remember);
+                string error = await handler(username, password);
                 if (IsDisposed || Disposing) return;
 
                 SetBusy(false);
@@ -512,7 +512,7 @@ namespace ExpensesTracker
             signInButton.IsLoading = busy;
             usernameBox.Enabled = !busy;
             passwordBox.Enabled = !busy;
-            rememberCheck.Enabled = !busy;
+            //rememberCheck.Enabled = !busy;
             closeButton.Enabled = !busy;
 
             if (busy)

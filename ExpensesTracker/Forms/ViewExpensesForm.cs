@@ -139,6 +139,9 @@ namespace ExpensesTracker.Forms
 
         private void LoadExpenses()
         {
+            
+            dgvExpenses.Rows.Clear();
+            dgvExpenses.Columns.Clear();
             int year = dtpMonth.Value.Year;
             int month = dtpMonth.Value.Month;
             dgvExpenses.Columns.Add("Id", "Id");
@@ -154,6 +157,7 @@ namespace ExpensesTracker.Forms
         }
         private void LoadCategoriesFilter()
         {
+            cmbCategoryFilter.Items.Clear();
             cmbCategoryFilter.Items.Add("All");
             cmbCategoryFilter.SelectedIndex = 0;
             foreach (Category x in CategoryService.GetAll())
@@ -164,19 +168,30 @@ namespace ExpensesTracker.Forms
         private void btnAdd_Click(object sender, EventArgs e)
         {
             /* I will write this */
+            AddExpenseForm addExpenseForm = new AddExpenseForm();
+            addExpenseForm.ShowDialog();
+            LoadExpenses();
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
             /* I will write this */
+            if (dgvExpenses.SelectedRows.Count > 0)
+            {
+                DialogResult result = MessageBox.Show("Are you sure you want to delete this expense?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (result == DialogResult.Yes)
+                {
+                    int id = Convert.ToInt32(dgvExpenses.SelectedRows[0].Cells["Id"].Value);
+                    ExpenseService.removeExpense(id);
+                    LoadExpenses();
+                }
+            }
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             /* I will write this */
-            cmbCategoryFilter.Items.Clear();
-            dgvExpenses.Rows.Clear();
-            dgvExpenses.Columns.Clear();
+            
             LoadCategoriesFilter();
             LoadExpenses();
 
@@ -198,6 +213,27 @@ namespace ExpensesTracker.Forms
         {
             LoadCategoriesFilter();
             LoadExpenses();
+        }
+
+        private void dtpMonth_ValueChanged(object sender, EventArgs e)
+        {
+            LoadExpenses();
+        }
+
+        private void cmbCategoryFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            for (int i = 0; i < dgvExpenses.Rows.Count; i++)
+            {
+                if (cmbCategoryFilter.SelectedIndex == 0)
+                {
+                    dgvExpenses.Rows[i].Visible = true;
+                }
+                else
+                {
+                    string categoryName = dgvExpenses.Rows[i].Cells["Category"].Value.ToString();
+                    dgvExpenses.Rows[i].Visible = categoryName == cmbCategoryFilter.SelectedItem.ToString();
+                }
+            }
         }
     }
 }

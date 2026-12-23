@@ -20,7 +20,7 @@ namespace ExpensesTracker
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             var login = new LoginForm();
-            login.SignInHandler = async (username, password, remember) =>
+            login.SignInHandler = async (username, password) =>
             {
                 bool attempt = AuthService.Login(username, password);
                 if (attempt)
