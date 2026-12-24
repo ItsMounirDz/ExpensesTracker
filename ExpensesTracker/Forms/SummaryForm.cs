@@ -176,7 +176,7 @@ namespace ExpensesTracker.Forms
             }
             decimal prevTotal = ExpenseService.GetMonthlyTotal(year, prev);
             decimal change = total - prevTotal;
-            lblVsLastMonth.Text = CurrencyService.FormatCurrency(change) + " vs last month";
+            lblVsLastMonth.Text = (change>0 ? "+" : change<0 ? "-" : "")+CurrencyService.FormatCurrency(Math.Abs(change)) + " vs last month";
         }
 
         private void btnClose_Click(object sender, EventArgs e)
