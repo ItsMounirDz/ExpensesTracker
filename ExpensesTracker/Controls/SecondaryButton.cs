@@ -45,7 +45,10 @@ namespace ExpensesTracker.Controls
 
             if (Focused && Enabled)
             {
-                using (Pen ring = new Pen(Color.FromArgb(150, AppTheme.Evergreen), 1.4f))
+                Color ringColor = BackColor.GetBrightness() < 0.45f
+                    ? Color.FromArgb(190, 255, 255, 255)
+                    : Color.FromArgb(150, AppTheme.Evergreen);
+                using (Pen ring = new Pen(ringColor, 1.4f))
                 using (GraphicsPath ringPath = AppTheme.RoundedRect(new RectangleF(0.8f, 0.8f, w - 1.6f, h - 1.6f), 12.4f))
                 {
                     g.DrawPath(ring, ringPath);

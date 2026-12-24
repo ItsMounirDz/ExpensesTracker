@@ -45,6 +45,7 @@
             this.lblBreakdownTitle = new System.Windows.Forms.Label();
             this.dgvBreakdown = new System.Windows.Forms.DataGridView();
             this.lblFooter = new System.Windows.Forms.Label();
+            this.btnExportCsv = new ExpensesTracker.Controls.SecondaryButton();
             this.btnClose = new ExpensesTracker.Controls.SecondaryButton();
             this.pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBreakdown)).BeginInit();
@@ -166,7 +167,7 @@
             // 
             this.lblTotal.AutoSize = true;
             this.lblTotal.BackColor = System.Drawing.Color.White;
-            this.lblTotal.Font = new System.Drawing.Font("Georgia", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotal.Font = new System.Drawing.Font("Cambria", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotal.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(37)))), ((int)(((byte)(32)))));
             this.lblTotal.Location = new System.Drawing.Point(366, 186);
             this.lblTotal.Name = "lblTotal";
@@ -274,6 +275,23 @@
             this.lblFooter.Text = "ExpensesTracker  ·  Quiet Ledger";
             this.lblFooter.UseMnemonic = false;
             // 
+            // btnExportCsv
+            // 
+            this.btnExportCsv.AccessibleName = "Export to CSV";
+            this.btnExportCsv.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
+            this.btnExportCsv.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(237)))));
+            this.btnExportCsv.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnExportCsv.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExportCsv.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F);
+            this.btnExportCsv.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(61)))), ((int)(((byte)(51)))));
+            this.btnExportCsv.Location = new System.Drawing.Point(296, 630);
+            this.btnExportCsv.Name = "btnExportCsv";
+            this.btnExportCsv.Size = new System.Drawing.Size(160, 46);
+            this.btnExportCsv.TabIndex = 2;
+            this.btnExportCsv.Text = "Export to CSV";
+            this.btnExportCsv.UseVisualStyleBackColor = false;
+            this.btnExportCsv.Click += new System.EventHandler(this.btnExportCsv_Click);
+            // 
             // btnClose
             // 
             this.btnClose.AccessibleName = "Close";
@@ -286,7 +304,7 @@
             this.btnClose.Location = new System.Drawing.Point(472, 630);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(136, 46);
-            this.btnClose.TabIndex = 2;
+            this.btnClose.TabIndex = 3;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
@@ -298,6 +316,7 @@
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(244)))), ((int)(((byte)(237)))));
             this.ClientSize = new System.Drawing.Size(640, 700);
             this.Controls.Add(this.btnClose);
+            this.Controls.Add(this.btnExportCsv);
             this.Controls.Add(this.lblFooter);
             this.Controls.Add(this.dgvBreakdown);
             this.Controls.Add(this.lblBreakdownTitle);
@@ -341,6 +360,7 @@
         private System.Windows.Forms.Label lblBreakdownTitle;
         private System.Windows.Forms.DataGridView dgvBreakdown;
         private System.Windows.Forms.Label lblFooter;
+        private ExpensesTracker.Controls.SecondaryButton btnExportCsv;
         private ExpensesTracker.Controls.SecondaryButton btnClose;
     }
 }

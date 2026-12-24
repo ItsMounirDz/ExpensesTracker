@@ -14,9 +14,8 @@ namespace ExpensesTracker.Data
         public static void InitiateDatabase()
         {
             string connectionString = "Data Source=Data\\expenses.db;Version=3;";
-            if (!File.Exists("Data\\expenses.db"))
+            using (var connection = new SQLiteConnection(connectionString))
             {
-                var connection = new SQLiteConnection(connectionString);
                 connection.Open();
                 using (var command = new SQLiteCommand(File.ReadAllText("Data\\schema.sql"), connection))
                 {
@@ -25,7 +24,6 @@ namespace ExpensesTracker.Data
                     SeedUsers(connection);
                 }
             }
-
         }
 
         public static SQLiteConnection GetConnection()

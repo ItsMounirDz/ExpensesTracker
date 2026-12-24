@@ -3,7 +3,6 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using ExpensesTracker.UI;
-using ExpensesTracker.Data;
 using ExpensesTracker.Models;
 using ExpensesTracker.Services;
 namespace ExpensesTracker.Forms
@@ -152,7 +151,7 @@ namespace ExpensesTracker.Forms
             foreach ( Expense x in ExpenseService.GetExpensesByMonth(year, month))
             {
                
-                dgvExpenses.Rows.Add(x.Id, x.Amount, CategoryService.GetAll().Find(c => c.Id == x.Category_id).Name, x.Date.ToString("yyyy-MM-dd"), x.Note);
+                dgvExpenses.Rows.Add(x.Id, CurrencyService.FormatCurrency(x.Amount), CategoryService.GetAll().Find(c => c.Id == x.Category_id).Name, x.Date.ToString("yyyy-MM-dd"), x.Note);
             }
         }
         private void LoadCategoriesFilter()

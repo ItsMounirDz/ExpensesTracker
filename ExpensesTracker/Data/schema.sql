@@ -18,3 +18,8 @@ CREATE TABLE IF NOT EXISTS expenses (
     date        TEXT    NOT NULL,
     note        TEXT
 );
+
+CREATE TABLE IF NOT EXISTS settings (
+    key   TEXT    NOT NULL UNIQUE,
+    value TEXT
+);

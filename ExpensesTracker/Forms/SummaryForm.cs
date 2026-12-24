@@ -143,7 +143,7 @@ namespace ExpensesTracker.Forms
             }
         }
 
-        private void LoadSumamry()
+        private void LoadSummary()
         {
             int year = dtpMonth.Value.Year;
             int month = dtpMonth.Value.Month;
@@ -153,12 +153,12 @@ namespace ExpensesTracker.Forms
             Dictionary<string, decimal> totalsByCategory = ExpenseService.GetTotalsByCategory(year, month);
             if (total == 0 && totalsByCategory.Count == 0)
             {
-                lblTotal.Text = "$0.00";
+                lblTotal.Text = CurrencyService.FormatCurrency(0);
                 dgvBreakdown.Rows.Clear();
-                lblVsLastMonth.Text = "$0.00 vs last month";
+                lblVsLastMonth.Text = CurrencyService.FormatCurrency(0) + " vs last month";
                 return;
             }
-            lblTotal.Text = $"${total:F2}";
+            lblTotal.Text = CurrencyService.FormatCurrency(total);
             dgvBreakdown.Rows.Clear();
             dgvBreakdown.Columns.Clear();
             dgvBreakdown.Columns.Add("Category", "Category");
@@ -172,11 +172,11 @@ namespace ExpensesTracker.Forms
             }
             foreach (var kvp in totalsByCategory)
             {
-                dgvBreakdown.Rows.Add(kvp.Key, $"${kvp.Value:F2}");
+                dgvBreakdown.Rows.Add(kvp.Key, CurrencyService.FormatCurrency(kvp.Value));
             }
             decimal prevTotal = ExpenseService.GetMonthlyTotal(year, prev);
             decimal change = total - prevTotal;
-            lblVsLastMonth.Text = (change>0 ? "+" : change<0 ? "-" : "")+$"${change:F2} vs last month";
+            lblVsLastMonth.Text = CurrencyService.FormatCurrency(change) + " vs last month";
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -185,15 +185,91 @@ namespace ExpensesTracker.Forms
             this.Close();
         }
 
+        private void btnExportCsv_Click(object sender, EventArgs e)
+        {
+            int year = dtpMonth.Value.Year;
+            int month = dtpMonth.Value.Month;
+
+            using (var dialog = new SaveFileDialog())
+            {
+                dialog.Title = "Export monthly expenses to CSV";
+                dialog.Filter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*";
+                dialog.FileName = "expenses_" + dtpMonth.Value.ToString("yyyy-MM") + ".csv";
+                dialog.DefaultExt = "csv";
+                dialog.AddExtension = true;
+                dialog.OverwritePrompt = true;
+
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                try
+                {
+                    var expenses = ExpenseService.GetExpensesByMonth(year, month);
+                    var categories = CategoryService.GetAll();
+
+                    System.Func<string, string> escapeCsv = value =>
+                    {
+                        value = value ?? string.Empty;
+                        if (value.IndexOfAny(new[] { ',', '"', '\r', '\n' }) >= 0)
+                        {
+                            return "\"" + value.Replace("\"", "\"\"") + "\"";
+                        }
+                        return value;
+                    };
+
+                    using (var writer = new System.IO.StreamWriter(dialog.FileName, false, new System.Text.UTF8Encoding(true)))
+                    {
+                        writer.WriteLine("Id,Amount,Category,Date,Note");
+
+                        foreach (var expense in expenses)
+                        {
+                            string categoryName = expense.Category_id.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                            foreach (var category in categories)
+                            {
+                                if (category.Id == expense.Category_id)
+                                {
+                                    categoryName = category.Name;
+                                    break;
+                                }
+                            }
+
+                            writer.WriteLine(string.Join(",",
+                                expense.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                                expense.Amount.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture),
+                                escapeCsv(categoryName),
+                                expense.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+                                escapeCsv(expense.Note)));
+                        }
+                    }
+
+                    MessageBox.Show(this,
+                        "Exported " + expenses.Count + " expense(s) for " + dtpMonth.Value.ToString("yyyy-MM") + " to:\n" + dialog.FileName,
+                        "Export complete",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this,
+                        "Could not export expenses.\n" + ex.Message,
+                        "Export failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+        }
+
         private void SummaryForm_Load(object sender, EventArgs e)
         {
             dtpMonth.Value = DateTime.Today;
-            LoadSumamry();
+            LoadSummary();
         }
 
         private void dtpMonth_ValueChanged(object sender, EventArgs e)
         {
-            LoadSumamry();
+            LoadSummary();
         }
     }
 }

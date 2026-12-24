@@ -29,6 +29,7 @@ namespace ExpensesTracker.Forms
         private void InitializeComponent()
         {
             this.pnlHeader = new System.Windows.Forms.Panel();
+            this.btnSettings = new ExpensesTracker.Controls.SecondaryButton();
             this.btnHeaderClose = new System.Windows.Forms.Button();
             this.lblSubtitle = new System.Windows.Forms.Label();
             this.lblTitle = new System.Windows.Forms.Label();
@@ -58,6 +59,7 @@ namespace ExpensesTracker.Forms
             // pnlHeader
             // 
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(61)))), ((int)(((byte)(51)))));
+            this.pnlHeader.Controls.Add(this.btnSettings);
             this.pnlHeader.Controls.Add(this.btnHeaderClose);
             this.pnlHeader.Controls.Add(this.lblSubtitle);
             this.pnlHeader.Controls.Add(this.lblTitle);
@@ -66,6 +68,23 @@ namespace ExpensesTracker.Forms
             this.pnlHeader.Name = "pnlHeader";
             this.pnlHeader.Size = new System.Drawing.Size(980, 126);
             this.pnlHeader.TabIndex = 0;
+            // 
+            // btnSettings
+            // 
+            this.btnSettings.AccessibleName = "Settings";
+            this.btnSettings.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
+            this.btnSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(61)))), ((int)(((byte)(51)))));
+            this.btnSettings.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSettings.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F);
+            this.btnSettings.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(61)))), ((int)(((byte)(51)))));
+            this.btnSettings.Location = new System.Drawing.Point(804, 11);
+            this.btnSettings.Name = "btnSettings";
+            this.btnSettings.Size = new System.Drawing.Size(112, 36);
+            this.btnSettings.TabIndex = 4;
+            this.btnSettings.Text = "Settings";
+            this.btnSettings.UseVisualStyleBackColor = false;
+            this.btnSettings.Click += new System.EventHandler(this.btnSettings_Click);
             // 
             // btnHeaderClose
             // 
@@ -431,6 +450,7 @@ namespace ExpensesTracker.Forms
         #endregion
 
         private System.Windows.Forms.Panel pnlHeader;
+        private ExpensesTracker.Controls.SecondaryButton btnSettings;
         private System.Windows.Forms.Button btnHeaderClose;
         private System.Windows.Forms.Label lblSubtitle;
         private System.Windows.Forms.Label lblTitle;

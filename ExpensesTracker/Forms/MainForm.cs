@@ -250,5 +250,13 @@ namespace ExpensesTracker.Forms
                 summaryForm.ShowDialog();
             }
         }
+
+        private void btnSettings_Click(object sender, EventArgs e)
+        {
+            using (var settingsForm = new SettingsForm())
+            {
+                settingsForm.ShowDialog(this);
+            }
+        }
     }
 }

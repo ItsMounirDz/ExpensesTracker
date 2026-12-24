@@ -1,105 +1,137 @@
 # ExpensesTracker
 
-A Windows desktop expense-tracking application built with **C#**, **Windows Forms**, and **.NET Framework 4.7.2**. The app features a polished custom-painted "Quiet Ledger" interface backed by a local **SQLite** database and **BCrypt** password verification.
+**A calm, local-first expense tracker for Windows — built with C# and Windows Forms.**
 
-**Phase 2 is complete:** sign-in, the main dashboard, adding expenses, and viewing, filtering, and deleting monthly expenses are wired end to end.
+ExpensesTracker is a desktop personal-finance application that makes it easy to record spending, review a month at a glance, and export a ledger to CSV. It pairs a **SQLite**-backed **.NET Framework 4.7.2** backend with a fully hand-painted **"Quiet Ledger"** interface — every button, input, dropdown, card, and icon is drawn in-house with GDI+, with no third-party UI libraries.
 
-## Current Status
+![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.7.2-512BD4?logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-Windows%20Forms-239120?logo=csharp&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-local%20database-003B57?logo=sqlite&logoColor=white)
 
-### Phase 2 Complete
+## Preview
 
-#### Sign-in (`LoginForm`)
-- Custom borderless **980 x 640** login window with the "Quiet Ledger" design
-- Responsive layout with manual DPI scaling and a DPI-aware application manifest
-- Username and password fields with placeholders, focus states, validation, and Caps Lock warning
-- Masked password by default with an eye button to show/hide the password
-- Loading state, inline error/info banners, and accessible labels
-- Keyboard support: `Enter` submits, `Esc` closes, `Tab` moves between controls, `Space`/`Enter` toggles the password icon button
-- Draggable borderless window with a close button
-- Authentication wired from the login form through `SignInHandler` to `AuthService.Login`
+| Sign in | Dashboard |
+| :---: | :---: |
+| ![Sign in](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
 
-#### Main dashboard (`MainForm`)
-- Borderless fixed **980 x 640** "Quiet Ledger" hub with an evergreen header, ivory background, custom-painted cards, ledger-ring backdrop, and DWM rounded corners
-- App icon in the title bar/taskbar and draggable header
-- **Add expense** action card (`btnAddExpense`) opens `AddExpenseForm` modally
-- **View expenses** action card (`btnViewExpenses`) opens `ViewExpensesForm` modally
-- **Log out** (`btnLogout`) and the header close button (`btnHeaderClose`) close the dashboard
-- Custom-painted add and list icon badges, descriptions, feature captions, and focusable custom buttons
+| Monthly Summary | Settings |
+| :---: | :---: |
+| ![Monthly Summary](docs/screenshots/summary.png) | ![Settings](docs/screenshots/settings.png) |
 
-#### Add Expense dialog (`AddExpenseForm`)
-- Borderless **500 x 640** modal dialog matching the "Quiet Ledger" style
-- Amount, category, date, and note inputs
-- Categories loaded from `CategoryService.GetAll()` with `Name` displayed and `Id` as the value; Save is disabled with an inline message if no categories exist
-- Inline validation: amount must be a valid number greater than zero and a category must be selected
-- Successful save calls `ExpenseService.AddExpense(...)`, trims the note, and closes with `DialogResult.OK`
-- Cancel button, header close button, and `Esc` close with `DialogResult.Cancel`; `Enter` saves
-- Can be opened from the dashboard **Add expense** button or from **Add** inside `ViewExpensesForm`
+## Overview
 
-#### View Expenses window (`ViewExpensesForm`)
-- Borderless **1040 x 696** modal window with evergreen header, ivory background, and card layout
-- Month picker formatted as `yyyy-MM` with an up/down spinner; changing the month reloads the grid
-- Category filter populated with `All` followed by categories from `CategoryService.GetAll()`; selecting a category hides non-matching rows
-- Expenses grid loaded for the selected month via `ExpenseService.GetExpensesByMonth(year, month)`, showing Id, Amount, Category, Date (`yyyy-MM-dd`), and Note
-- **Add** opens `AddExpenseForm` modally and reloads the grid afterward
-- **Delete** asks for confirmation, removes the selected row with `ExpenseService.removeExpense(id)`, and reloads the grid
-- **Refresh** reloads both the category filter and the month's expenses
-- Footer **Close** button and header close button close the window (`DialogResult.Cancel` when modal)
-- Draggable header, custom-painted cards, and DWM rounded corners
+ExpensesTracker covers a complete desktop workflow without requiring a server or internet connection:
 
-#### Shared
-- Custom-painted controls: `BrandPanel`, `IconButton`, `PrimaryButton`, `SecondaryButton`, `RoundedTextBox`, and `RoundedCheckBox`
-- Local SQLite database created automatically from `Data/schema.sql`
-- Seeded default expense categories and a default development user with a BCrypt-hashed password
-- Data and service layers: `AuthService`, `CategoryService`, `ExpenseService`, `Category`, and `Expense`
-- Runtime SQLite files excluded from version control by `.gitignore`
+- Secure local sign-in with hashed passwords
+- A dashboard that links to adding, reviewing, and summarizing expenses
+- Monthly expense filtering and category breakdowns
+- A hand-painted currency selector persisted in the local database
+- CSV export of any selected month
+- A consistent custom-drawn interface across every screen
 
-### Not Yet Implemented
+The project was built as a portfolio piece to showcase **C# desktop development, custom Windows Forms rendering, Win32/DWM interop, and clean separation between UI, services, and data access.**
 
-- "Keep me signed in" persistence — the checkbox is currently commented out on `LoginForm`
-- "Forgot password?" and account-creation flows
-- Editing existing expenses and reporting/export screens
-- Returning directly to the login screen after **Log out** — it currently closes the dashboard (and exits the app)
-- A production-ready connection configuration (the SQLite path is currently defined in `Data/DBHelper.cs`)
+## Features
+
+### Authentication
+- Custom borderless **980 × 640** login window in the Quiet Ledger style
+- Username and password fields with placeholders, focus states, validation, and a Caps Lock warning
+- Password masking with an eye button to show/hide the password
+- Loading state, inline error/info banners, and keyboard support (`Enter` submits, `Esc` closes, `Tab` navigates)
+- Password verification through **BCrypt.Net-Next**
+- DPI-aware layout with manual scaling
+
+### Expense management
+- **Add Expense** dialog for amount, category, date, and an optional note
+- Inline validation for amounts and categories
+- **View Expenses** window with:
+  - Month selector (`yyyy-MM`)
+  - Category filter
+  - Expense table with formatted amounts and category names
+  - Add, delete (with confirmation), refresh, and close actions
+- Categories and expenses stored locally in **SQLite**
+
+### Monthly summary and CSV export
+- Dedicated **Summary** window for any selected month
+- Total spent, comparison against the previous month, and spending by category
+- Hero total rendered with lining numerals for clean decimal alignment
+- **Export to CSV** writes the selected month's expenses to a user-chosen file
+- CSV columns: `Id,Amount,Category,Date,Note`
+- UTF-8 with BOM, proper escaping for commas, quotes, and line breaks, and success/error feedback
+
+### Settings and currency
+- **Settings** dialog opened from the dashboard header
+- Custom-painted currency dropdown with keyboard and mouse navigation
+- Supports `$`, `€`, and `DA` (displayed before or after the amount as appropriate)
+- Currency preference persisted in the `settings` table and applied throughout the app
+
+### Quiet Ledger interface
+- Evergreen headers, ivory backgrounds, rounded white cards, soft shadows, and gold accents
+- Custom-painted controls built from scratch:
+  - `BrandPanel`
+  - `IconButton`
+  - `PrimaryButton`
+  - `SecondaryButton`
+  - `RoundedTextBox`
+  - `RoundedCheckBox`
+  - `RoundedComboBox`
+- DPI-aware scaling, draggable borderless headers, DWM rounded corners, and native drop shadows via Win32 P/Invoke
+- Georgia headings paired with Segoe UI body text
 
 ## Tech Stack
 
-| Area | Technology |
+| Layer | Technology |
 | --- | --- |
-| Language / runtime | C# / .NET Framework 4.7.2 |
-| UI | Windows Forms (all custom controls are drawn in-house) |
+| Language / runtime | C# on .NET Framework 4.7.2 |
+| UI | Windows Forms with custom GDI+ painting |
 | Database | SQLite via `System.Data.SQLite` 2.0.5 |
 | Password hashing | `BCrypt.Net-Next` 4.2.0 |
+| Data access | ADO.NET with parameterized SQLite commands |
+| Export | Built-in `StreamWriter` with UTF-8 BOM |
 | Solution | `ExpensesTracker.slnx` |
 
 No third-party UI libraries are used.
 
-## Prerequisites
+## Technical Highlights
 
-- Windows 10 or Windows 11
-- Visual Studio 2022 with the **.NET desktop development** workload and the **.NET Framework 4.7.2 targeting pack**, or equivalent MSBuild/.NET Framework tooling
-- NuGet package restore for the dependencies listed in `ExpensesTracker/packages.config`
+- **Custom control library:** buttons, text fields, a checkbox, a combo box with a custom popup, and decorative panels are painted directly with `System.Drawing` and handle their own hover, focus, keyboard, and DPI states.
+- **Native Windows integration:** `DwmSetWindowAttribute`, `ReleaseCapture`, `SendMessage`, and `CS_DROPSHADOW` give the borderless windows native rounding, borders, dragging, and shadows.
+- **Layered architecture:** forms handle presentation, static service classes own business rules and SQL, `Models` carry data, and `Data/DBHelper.cs` centralizes connections and seeding.
+- **Parameterized SQLite access:** user input is passed through parameters, and every connection enables `PRAGMA foreign_keys = ON`.
+- **Async-friendly login flow:** `LoginForm.SignInHandler` exposes an asynchronous handler so the UI stays responsive while credentials are verified.
+- **Defensive CSV export:** values containing separators or line breaks are escaped, amounts are written with invariant formatting, and files are written as UTF-8 with BOM for spreadsheet compatibility.
 
 ## Getting Started
 
-### Visual Studio
+### Prerequisites
 
-1. Open `ExpensesTracker.slnx` (or `ExpensesTracker/ExpensesTracker.csproj`).
+- Windows 10 or Windows 11
+- Visual Studio 2022 with the **.NET desktop development** workload and the **.NET Framework 4.7.2 targeting pack**
+- NuGet package restore for the dependencies in `ExpensesTracker/packages.config`
+
+### Run in Visual Studio
+
+1. Open `ExpensesTracker.slnx` or `ExpensesTracker/ExpensesTracker.csproj`.
 2. Restore NuGet packages if prompted.
 3. Set `ExpensesTracker` as the startup project and press `F5`.
-4. Sign in with the default development account below to reach the dashboard.
+4. Sign in with the default development account below.
 
-### Command Line
+### Run from the command line
 
-From the repository root, after restoring packages (for example with `nuget restore ExpensesTracker\ExpensesTracker.csproj`, or automatically through Visual Studio):
+Restore packages with Visual Studio, `nuget.exe`, or your preferred NuGet client, then build and launch from the output directory:
 
 ```powershell
+nuget restore .\ExpensesTracker\ExpensesTracker.csproj
 dotnet build .\ExpensesTracker\ExpensesTracker.csproj -c Debug
-.\ExpensesTracker\bin\Debug\ExpensesTracker.exe
+
+Push-Location .\ExpensesTracker\bin\Debug
+.\ExpensesTracker.exe
+Pop-Location
 ```
 
-The build copies `Data/schema.sql` to the output directory so the database can be initialized on first launch.
+The app resolves `Data\schema.sql` and `Data\expenses.db` relative to its working directory, so launch it from `ExpensesTracker\bin\Debug` (or set that as the working directory).
 
-### Default Development Account
+### Default development account
 
 | Username | Password |
 | --- | --- |
@@ -107,107 +139,96 @@ The build copies `Data/schema.sql` to the output directory so the database can b
 
 This account is seeded by `DBHelper.SeedUsers` when the database is first created. Replace or remove it before using the application with real data.
 
-## How Sign-In Works
+### Reset local data
 
-1. `Program.Main` calls `DBHelper.InitiateDatabase()` to create and seed the SQLite database if needed, creates `LoginForm`, and assigns its `SignInHandler`.
-2. The handler calls `AuthService.Login(username, password)`.
-3. `AuthService` looks up the user by username and verifies the supplied password against the stored BCrypt hash.
-4. On success, the handler returns `null`; the login dialog closes with `DialogResult.OK` and the application opens `MainForm` (the dashboard).
-5. On failure, the handler returns an error message that is displayed in the form's error banner.
+Delete `ExpensesTracker\bin\Debug\Data\expenses.db` and relaunch the app. The database and seed data will be recreated automatically.
 
-`LoginForm.SignInHandler` has the signature:
+## How It Works
 
-```csharp
-Func<string, string, Task<string>>
-```
-
-The parameters are username and password. Return `null` or an empty string for success, or a message to show in the error banner. If no handler is assigned, the form simulates loading and displays an informational banner instead of authenticating.
-
-## Expense Screens
-
-### Main Dashboard
-
-`MainForm` is the hub shown after sign-in. Its buttons are wired in `MainForm.cs`:
-
-- **Add expense** opens `AddExpenseForm` with `ShowDialog()`.
-- **View expenses** opens `ViewExpensesForm` with `ShowDialog()`.
-- **Log out** and the header close button call `Close()` on the dashboard.
-- `MainForm_Load` is currently a no-op (the earlier auto-open of `ViewExpensesForm` is commented out).
-
-### Add Expense
-
-`AddExpenseForm` is a modal dialog for recording a single expense.
-
-1. On load it fetches categories with `CategoryService.GetAll()` and binds them to `cmbCategory` using `DisplayMember = "Name"` and `ValueMember = "Id"`. If no categories are available, Save is disabled and an inline error is shown.
-2. On Save, the amount is parsed with the current or invariant culture and must be greater than zero; a category must be selected (otherwise `lblError` shows "Choose a category.").
-3. `ExpenseService.AddExpense(amount, categoryId, date, note)` inserts the row, the note is trimmed, and the dialog closes with `DialogResult.OK`.
-4. Validation errors or save failures are shown inline in `lblError` and the dialog stays open. Editing a field clears the previous error.
-
-### View Expenses
-
-`ViewExpensesForm` lists expenses for a chosen month and provides add, delete, and refresh actions.
-
-- On load, `LoadCategoriesFilter()` populates `cmbCategoryFilter` with `All` plus every category, and `LoadExpenses()` queries `ExpenseService.GetExpensesByMonth(year, month)` and adds rows to `dgvExpenses` with Id, Amount, Category, Date (`yyyy-MM-dd`), and Note.
-- Changing `dtpMonth` reloads the grid for the new month.
-- Choosing a category in `cmbCategoryFilter` shows only rows whose Category cell matches; `All` shows every row.
-- `btnAdd` opens `AddExpenseForm` modally and reloads the expenses afterward.
-- `btnDelete` prompts for confirmation and, if confirmed, deletes the selected row via `ExpenseService.removeExpense(id)` and reloads.
-- `btnRefresh` reloads the category filter and the month's expenses.
-- `btnClose` and the header close button close the window; `DialogResult.Cancel` is returned when shown modally.
-
-## Database
-
-- **Runtime file:** `Data/expenses.db`, relative to the application's working directory. When launched from the build output this resolves to `ExpensesTracker/bin/Debug/Data/expenses.db`.
-- **Schema:** `ExpensesTracker/Data/schema.sql` creates the `users`, `categories`, and `expenses` tables, including foreign keys and constraints.
-- **First launch:** `DBHelper.InitiateDatabase()` creates the database file if it does not exist, executes the schema, seeds nine default categories, and seeds the `admin` user with a BCrypt password hash.
-- **Later launches:** `InitiateDatabase()` leaves an existing database untouched. `DBHelper.GetConnection()` returns a new open connection per call with `PRAGMA foreign_keys = ON`, and the seed routines also skip data that already exists.
-- **Runtime files ignored:** `*.db`, `*.db-journal`, `*.db-shm`, and `*.db-wal` are excluded from version control by `.gitignore`.
+1. `Program.Main` initializes the local database and assigns the login form's authentication handler.
+2. `AuthService.Login` looks up the username and verifies the supplied password against its BCrypt hash.
+3. On success, `MainForm` opens and acts as the dashboard hub for expenses, summaries, settings, and sign-out.
+4. Expense operations go through `ExpenseService` and `CategoryService`; settings and currency formatting go through `SettingsService` and `CurrencyService`.
+5. `SummaryForm` queries monthly totals and category breakdowns, then exports the selected month directly from the database when requested.
 
 ## Project Structure
 
 ```text
 ExpensesTracker/
+├─ docs/screenshots/            README preview images
 ├─ ExpensesTracker.slnx
 └─ ExpensesTracker/
-   ├─ Controls/              Custom-painted UI controls
-   │  ├─ BrandPanel.cs       Evergreen brand/artwork panel
-   │  ├─ IconButton.cs       Close button and password/eye button
-   │  ├─ PrimaryButton.cs    Primary button (sign-in, save, add)
-   │  ├─ RoundedCheckBox.cs  Custom checkbox control (currently unused on login)
-   │  ├─ RoundedTextBox.cs   Text field, validation, password toggle
-   │  └─ SecondaryButton.cs  Secondary outlined button (cancel, delete, view, logout)
+   ├─ Controls/                 Custom-painted UI controls
+   │  ├─ BrandPanel.cs
+   │  ├─ IconButton.cs
+   │  ├─ PrimaryButton.cs
+   │  ├─ RoundedCheckBox.cs
+   │  ├─ RoundedComboBox.cs
+   │  ├─ RoundedTextBox.cs
+   │  └─ SecondaryButton.cs
    ├─ Data/
-   │  ├─ DBHelper.cs         Connection creation and database seeding
-   │  └─ schema.sql          SQLite schema (copied to build output)
+   │  ├─ DBHelper.cs            Connections, schema loading, seeding
+   │  └─ schema.sql             SQLite schema (copied to build output)
    ├─ Forms/
-   │  ├─ LoginForm.cs        Login window and sign-in flow
-   │  ├─ MainForm.cs         Dashboard hub (add, view, logout)
-   │  ├─ AddExpenseForm.cs   Add-expense dialog and validation
-   │  └─ ViewExpensesForm.cs Expense list, month/category filtering, add/delete/refresh
+   │  ├─ LoginForm(.Designer).cs
+   │  ├─ MainForm(.Designer).cs
+   │  ├─ AddExpenseForm(.Designer).cs
+   │  ├─ ViewExpensesForm(.Designer).cs
+   │  ├─ SummaryForm(.Designer).cs
+   │  └─ SettingsForm(.Designer).cs
    ├─ Models/
-   │  ├─ Category.cs         Category model (Id, Name)
-   │  └─ Expense.cs          Expense model (Id, Amount, Category_id, Date, Note)
-   ├─ Properties/            Assembly metadata and generated settings/resources
+   │  ├─ Category.cs
+   │  └─ Expense.cs
    ├─ Services/
-   │  ├─ AuthService.cs      SQLite user lookup and BCrypt verification
-   │  ├─ CategoryService.cs  Category queries
-   │  └─ ExpenseService.cs   Add, delete, and monthly expense queries
+   │  ├─ AuthService.cs         SQLite user lookup + BCrypt verification
+   │  ├─ CategoryService.cs     Category queries
+   │  ├─ CurrencyService.cs     Currency symbol and amount formatting
+   │  ├─ ExpenseService.cs      Add, delete, monthly totals, and breakdown queries
+   │  └─ SettingsService.cs     Key/value settings persistence
    ├─ UI/
-   │  ├─ AppTheme.cs         Palette, fonts, icons, and drawing helpers
-   │  └─ NativeMethods.cs    Win32/DWM interop (cue banner, drag, corners)
-   ├─ Program.cs             Application entry point and auth wiring
-   ├─ App.config             .NET Framework runtime configuration
-   ├─ app.manifest           DPI awareness and OS compatibility
-   └─ packages.config        NuGet dependencies
+   │  ├─ AppTheme.cs            Palette, fonts, icons, drawing helpers
+   │  └─ NativeMethods.cs       Win32/DWM interop
+   ├─ Properties/               Assembly metadata and generated settings/resources
+   ├─ Program.cs                Entry point and authentication wiring
+   ├─ App.config                .NET Framework runtime configuration
+   ├─ app.manifest              DPI awareness and OS compatibility
+   └─ packages.config           NuGet dependencies
 ```
+
+## Database
+
+- **Runtime file:** `Data/expenses.db`, resolved relative to the application's working directory (normally `ExpensesTracker/bin/Debug/Data/expenses.db`).
+- **Schema:** `Data/schema.sql` creates four tables:
+  - `users` — username and BCrypt password hash
+  - `categories` — expense categories
+  - `expenses` — amount, category reference, date, and note
+  - `settings` — key/value application preferences such as currency
+- **First launch:** `DBHelper.InitiateDatabase()` runs the schema script, seeds nine default categories, and seeds the `admin` user.
+- **Later launches:** `CREATE TABLE IF NOT EXISTS` preserves existing data, and the seed routines skip tables that already contain rows.
+- **Default categories:** Food, Transportation, Entertainment, Utilities, Healthcare, Education, Shopping, Travel, and Miscellaneous.
+- **Version control:** runtime SQLite files (`*.db`, journals, WAL/SHM files) are ignored by `.gitignore`.
 
 ## Design Notes
 
-- The login layout is built in code rather than the Visual Studio designer, so `LoginForm` appears blank in the WinForms designer; run the app to see the rendered UI.
-- `MainForm`, `AddExpenseForm`, and `ViewExpensesForm` use designer files for their control layout plus custom-painted backgrounds, shadows, icon badges, and header artwork in the code-behind. The WinForms designer only shows a partial preview; run the app to see the final look.
-- Colors, fonts, and drawing helpers live in `UI/AppTheme.cs`. Borderless forms use DWM rounded corners and `CS_DROPSHADOW` where supported.
-- `DBHelper.InitiateDatabase()` runs once at startup before any service call. `DBHelper.GetConnection()` opens a new connection per call; services dispose their connections with `using`.
+- The "Quiet Ledger" palette and drawing helpers live in `UI/AppTheme.cs`; all forms share the same visual language.
+- `LoginForm` builds its layout in code for precise DPI scaling, while the other forms combine WinForms designer layouts with custom-painted backgrounds, headers, shadows, badges, and footer cards.
+- WinForms' designer only shows a partial preview of the custom-painted surfaces — run the app to see the final appearance.
+- `SummaryForm` uses Cambria for the hero total so all digits share a consistent baseline and decimal alignment.
+
+## Security Notes
+
+- Passwords are stored as BCrypt hashes, never plain text.
+- SQLite commands use parameters for user-supplied values.
+- This is a local single-user desktop application with a seeded development account and an unencrypted local database; it is not hardened for multi-user or production deployment as-is.
+
+## Current Limitations and Next Steps
+
+- **Log out** currently closes the dashboard and exits the app instead of returning to the login screen.
+- **Editing existing expenses** is not implemented yet (add and delete are supported).
+- **Keep me signed in**, account registration, and password recovery are not implemented.
+- The SQLite path is currently fixed in `Data/DBHelper.cs`; configurable storage and schema migrations are future improvements.
+- Automated tests, CI, and an installer are not yet set up.
 
 ## License
 
-No license has been specified for this project.
+No license has been specified for this project yet.
