@@ -7,6 +7,7 @@ ExpensesTracker is a desktop personal-finance application that makes it easy to 
 ![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.7.2-512BD4?logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-Windows%20Forms-239120?logo=csharp&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-local%20database-003B57?logo=sqlite&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 ## Preview
 
@@ -231,4 +232,4 @@ ExpensesTracker/
 
 ## License
 
-No license has been specified for this project yet.
+This project is licensed under the [MIT License](LICENSE).
