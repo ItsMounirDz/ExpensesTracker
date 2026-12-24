@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Data.SQLite;
 using ExpensesTracker.Data;
 using ExpensesTracker.Models;
+using System.Diagnostics.Eventing.Reader;
 namespace ExpensesTracker.Services
 {
     public class ExpenseService
@@ -43,7 +44,7 @@ namespace ExpensesTracker.Services
         {
             using (var connection = DBHelper.GetConnection())
             {
-                string start = new DateTime(year,month,1).ToString("yyyy-MM-dd");
+                string start = new DateTime(year, month, 1).ToString("yyyy-MM-dd");
                 string end = new DateTime(year, month, 1).AddMonths(1).ToString("yyyy-MM-dd");
                 using (var command = new SQLiteCommand("SELECT * FROM expenses WHERE date >= @start AND date < @end ORDER BY date DESC", connection))
                 {
@@ -65,6 +66,57 @@ namespace ExpensesTracker.Services
                             expenses.Add(expense);
                         }
                         return expenses;
+                    }
+                }
+            }
+        }
+
+        public static Dictionary<string, decimal> GetTotalsByCategory(int year,int month)
+        {
+            using (var connection = DBHelper.GetConnection())
+            {
+                using (var command = new SQLiteCommand("SELECT c.name, SUM(e.amount) FROM expenses e JOIN categories c ON c.id = e.category_id WHERE e.date >= @start AND e.date < @end GROUP BY c.name", connection))
+                {
+                    string start = new DateTime(year, month, 1).ToString("yyyy-MM-dd");
+                    string end = new DateTime(year, month, 1).AddMonths(1).ToString("yyyy-MM-dd");
+                    command.Parameters.AddWithValue("@start", start);
+                    command.Parameters.AddWithValue("@end", end);
+                    using (var reader = command.ExecuteReader())
+                    {
+                        Dictionary<string, decimal> totals = new Dictionary<string, decimal>();
+                        while (reader.Read())
+                        {
+                            string categoryName = Convert.ToString(reader[0]);
+                            decimal totalAmount = Convert.ToDecimal(reader[1]);
+                            totals[categoryName] = totalAmount;
+                        }
+                        return totals;
+                    }
+                }
+            }
+        }
+
+        public static decimal GetMonthlyTotal(int year,int month)
+        {
+            using ( var connection = DBHelper.GetConnection())
+            {
+                using (var command = new SQLiteCommand("SELECT SUM(amount) FROM expenses WHERE date >= @start AND date < @end", connection))
+                {
+                    string start = new DateTime(year, month, 1).ToString("yyyy-MM-dd");
+                    string end = new DateTime(year, month, 1).AddMonths(1).ToString("yyyy-MM-dd");
+                    command.Parameters.AddWithValue("@start", start);
+                    command.Parameters.AddWithValue("@end", end);
+                    using (var reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            decimal totalAmount = reader.IsDBNull(0) ? 0 : Convert.ToDecimal(reader[0]);
+                            return totalAmount;
+                        }
+                        else
+                        {
+                            return 0;
+                        }
                     }
                 }
             }

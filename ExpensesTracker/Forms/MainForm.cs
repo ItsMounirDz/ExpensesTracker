@@ -73,17 +73,20 @@ namespace ExpensesTracker.Forms
                 }
             }
 
-            DrawCard(g, new RectangleF(32f, 154f, 446f, 294f));
-            DrawCard(g, new RectangleF(502f, 154f, 446f, 294f));
+            DrawCard(g, new RectangleF(32f, 154f, 292f, 294f));
+            DrawCard(g, new RectangleF(344f, 154f, 292f, 294f));
+            DrawCard(g, new RectangleF(656f, 154f, 292f, 294f));
             DrawCard(g, new RectangleF(32f, 474f, 916f, 92f));
 
-            DrawActionBadge(g, 62f, 182f, true);
-            DrawActionBadge(g, 532f, 182f, false);
+            DrawActionBadge(g, 60f, 182f, ActionBadge.Add);
+            DrawActionBadge(g, 372f, 182f, ActionBadge.List);
+            DrawActionBadge(g, 684f, 182f, ActionBadge.Summary);
 
             using (Pen divider = new Pen(Color.FromArgb(0xEC, 0xE7, 0xDC), 1f))
             {
-                g.DrawLine(divider, 62f, 318f, 448f, 318f);
-                g.DrawLine(divider, 532f, 318f, 918f, 318f);
+                g.DrawLine(divider, 60f, 318f, 296f, 318f);
+                g.DrawLine(divider, 372f, 318f, 608f, 318f);
+                g.DrawLine(divider, 684f, 318f, 920f, 318f);
             }
         }
 
@@ -154,7 +157,14 @@ namespace ExpensesTracker.Forms
             }
         }
 
-        private static void DrawActionBadge(Graphics g, float x, float y, bool add)
+        private enum ActionBadge
+        {
+            Add,
+            List,
+            Summary
+        }
+
+        private static void DrawActionBadge(Graphics g, float x, float y, ActionBadge kind)
         {
             RectangleF badge = new RectangleF(x, y, 46f, 46f);
             using (GraphicsPath path = AppTheme.RoundedRect(badge, 12f))
@@ -175,18 +185,28 @@ namespace ExpensesTracker.Forms
                 iconPen.EndCap = LineCap.Round;
                 iconPen.LineJoin = LineJoin.Round;
 
-                if (add)
+                if (kind == ActionBadge.Add)
                 {
                     g.DrawLine(iconPen, cx - 8f, cy, cx + 8f, cy);
                     g.DrawLine(iconPen, cx, cy - 8f, cx, cy + 8f);
                 }
-                else
+                else if (kind == ActionBadge.List)
                 {
                     for (int row = -1; row <= 1; row++)
                     {
                         float rowY = cy + row * 8f;
                         g.FillEllipse(dotBrush, cx - 10f, rowY - 1.5f, 3f, 3f);
                         g.DrawLine(iconPen, cx - 3.5f, rowY, cx + 10f, rowY);
+                    }
+                }
+                else
+                {
+                    float baseY = cy + 7f;
+                    float[] heights = { 8f, 14f, 20f };
+                    for (int i = 0; i < heights.Length; i++)
+                    {
+                        float barX = cx - 8f + i * 8f;
+                        g.DrawLine(iconPen, barX, baseY, barX, baseY - heights[i]);
                     }
                 }
             }
@@ -221,6 +241,14 @@ namespace ExpensesTracker.Forms
         private void btnLogout_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnMonthlySummary_Click(object sender, EventArgs e)
+        {
+            using( var summaryForm = new SummaryForm())
+            {
+                summaryForm.ShowDialog();
+            }
         }
     }
 }

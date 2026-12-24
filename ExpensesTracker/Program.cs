@@ -33,10 +33,10 @@ namespace ExpensesTracker
                 }
             };
 
-                if (login.ShowDialog() == DialogResult.OK)
-                {
+            if (login.ShowDialog() == DialogResult.OK)
+            {
 
-               
+
                 Application.Run(new MainForm());
             }
         }

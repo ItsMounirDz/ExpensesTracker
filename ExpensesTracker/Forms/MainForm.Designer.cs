@@ -1,4 +1,4 @@
-﻿namespace ExpensesTracker.Forms
+namespace ExpensesTracker.Forms
 {
     partial class MainForm
     {
@@ -43,6 +43,11 @@
             this.lblViewDescription = new System.Windows.Forms.Label();
             this.lblViewMeta = new System.Windows.Forms.Label();
             this.btnViewExpenses = new ExpensesTracker.Controls.SecondaryButton();
+            this.lblSummaryKicker = new System.Windows.Forms.Label();
+            this.lblSummaryTitle = new System.Windows.Forms.Label();
+            this.lblSummaryDescription = new System.Windows.Forms.Label();
+            this.lblSummaryMeta = new System.Windows.Forms.Label();
+            this.btnMonthlySummary = new ExpensesTracker.Controls.SecondaryButton();
             this.lblSessionTitle = new System.Windows.Forms.Label();
             this.lblSessionDescription = new System.Windows.Forms.Label();
             this.btnLogout = new ExpensesTracker.Controls.SecondaryButton();
@@ -76,7 +81,7 @@
             this.btnHeaderClose.Location = new System.Drawing.Point(930, 12);
             this.btnHeaderClose.Name = "btnHeaderClose";
             this.btnHeaderClose.Size = new System.Drawing.Size(34, 34);
-            this.btnHeaderClose.TabIndex = 3;
+            this.btnHeaderClose.TabIndex = 4;
             this.btnHeaderClose.TabStop = false;
             this.btnHeaderClose.Text = "×";
             this.btnHeaderClose.UseVisualStyleBackColor = false;
@@ -90,9 +95,9 @@
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(188)))), ((int)(((byte)(209)))), ((int)(((byte)(199)))));
             this.lblSubtitle.Location = new System.Drawing.Point(40, 89);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(292, 17);
+            this.lblSubtitle.Size = new System.Drawing.Size(313, 17);
             this.lblSubtitle.TabIndex = 2;
-            this.lblSubtitle.Text = "Add an expense or review your monthly records.";
+            this.lblSubtitle.Text = "Add, review, and summarize your monthly spending.";
             this.lblSubtitle.UseMnemonic = false;
             // 
             // lblTitle
@@ -127,7 +132,7 @@
             this.lblAddKicker.BackColor = System.Drawing.Color.White;
             this.lblAddKicker.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAddKicker.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(146)))), ((int)(((byte)(100)))), ((int)(((byte)(24)))));
-            this.lblAddKicker.Location = new System.Drawing.Point(124, 180);
+            this.lblAddKicker.Location = new System.Drawing.Point(116, 180);
             this.lblAddKicker.Name = "lblAddKicker";
             this.lblAddKicker.Size = new System.Drawing.Size(76, 13);
             this.lblAddKicker.TabIndex = 1;
@@ -140,7 +145,7 @@
             this.lblAddTitle.BackColor = System.Drawing.Color.White;
             this.lblAddTitle.Font = new System.Drawing.Font("Georgia", 13.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAddTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(37)))), ((int)(((byte)(32)))));
-            this.lblAddTitle.Location = new System.Drawing.Point(123, 194);
+            this.lblAddTitle.Location = new System.Drawing.Point(115, 194);
             this.lblAddTitle.Name = "lblAddTitle";
             this.lblAddTitle.Size = new System.Drawing.Size(157, 21);
             this.lblAddTitle.TabIndex = 2;
@@ -150,14 +155,13 @@
             // lblAddDescription
             // 
             this.lblAddDescription.BackColor = System.Drawing.Color.White;
-            this.lblAddDescription.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAddDescription.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAddDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(108)))));
-            this.lblAddDescription.Location = new System.Drawing.Point(62, 248);
+            this.lblAddDescription.Location = new System.Drawing.Point(60, 242);
             this.lblAddDescription.Name = "lblAddDescription";
-            this.lblAddDescription.Size = new System.Drawing.Size(386, 46);
+            this.lblAddDescription.Size = new System.Drawing.Size(236, 68);
             this.lblAddDescription.TabIndex = 3;
-            this.lblAddDescription.Text = "Log a purchase and keep your ledger accurate. Amount, category, date, and an opti" +
-    "onal note.";
+            this.lblAddDescription.Text = "Log a purchase with an amount, category, date, and an optional note.";
             this.lblAddDescription.UseMnemonic = false;
             // 
             // lblAddMeta
@@ -166,7 +170,7 @@
             this.lblAddMeta.BackColor = System.Drawing.Color.White;
             this.lblAddMeta.Font = new System.Drawing.Font("Segoe UI", 8.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAddMeta.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(108)))));
-            this.lblAddMeta.Location = new System.Drawing.Point(62, 331);
+            this.lblAddMeta.Location = new System.Drawing.Point(60, 333);
             this.lblAddMeta.Name = "lblAddMeta";
             this.lblAddMeta.Size = new System.Drawing.Size(194, 15);
             this.lblAddMeta.TabIndex = 4;
@@ -183,9 +187,9 @@
             this.btnAddExpense.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F);
             this.btnAddExpense.ForeColor = System.Drawing.Color.White;
             this.btnAddExpense.IsLoading = false;
-            this.btnAddExpense.Location = new System.Drawing.Point(62, 370);
+            this.btnAddExpense.Location = new System.Drawing.Point(60, 370);
             this.btnAddExpense.Name = "btnAddExpense";
-            this.btnAddExpense.Size = new System.Drawing.Size(386, 52);
+            this.btnAddExpense.Size = new System.Drawing.Size(236, 52);
             this.btnAddExpense.TabIndex = 0;
             this.btnAddExpense.Text = "Add expense";
             this.btnAddExpense.UseVisualStyleBackColor = false;
@@ -197,7 +201,7 @@
             this.lblViewKicker.BackColor = System.Drawing.Color.White;
             this.lblViewKicker.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblViewKicker.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(146)))), ((int)(((byte)(100)))), ((int)(((byte)(24)))));
-            this.lblViewKicker.Location = new System.Drawing.Point(594, 180);
+            this.lblViewKicker.Location = new System.Drawing.Point(428, 180);
             this.lblViewKicker.Name = "lblViewKicker";
             this.lblViewKicker.Size = new System.Drawing.Size(90, 13);
             this.lblViewKicker.TabIndex = 5;
@@ -210,7 +214,7 @@
             this.lblViewTitle.BackColor = System.Drawing.Color.White;
             this.lblViewTitle.Font = new System.Drawing.Font("Georgia", 13.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblViewTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(37)))), ((int)(((byte)(32)))));
-            this.lblViewTitle.Location = new System.Drawing.Point(593, 194);
+            this.lblViewTitle.Location = new System.Drawing.Point(427, 194);
             this.lblViewTitle.Name = "lblViewTitle";
             this.lblViewTitle.Size = new System.Drawing.Size(145, 21);
             this.lblViewTitle.TabIndex = 6;
@@ -220,14 +224,13 @@
             // lblViewDescription
             // 
             this.lblViewDescription.BackColor = System.Drawing.Color.White;
-            this.lblViewDescription.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblViewDescription.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblViewDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(108)))));
-            this.lblViewDescription.Location = new System.Drawing.Point(532, 248);
+            this.lblViewDescription.Location = new System.Drawing.Point(372, 242);
             this.lblViewDescription.Name = "lblViewDescription";
-            this.lblViewDescription.Size = new System.Drawing.Size(386, 46);
+            this.lblViewDescription.Size = new System.Drawing.Size(236, 68);
             this.lblViewDescription.TabIndex = 7;
-            this.lblViewDescription.Text = "Review your recorded expenses by month, narrow them down by category, and remove " +
-    "entries.";
+            this.lblViewDescription.Text = "Review monthly expenses, filter by category, and remove entries.";
             this.lblViewDescription.UseMnemonic = false;
             // 
             // lblViewMeta
@@ -236,11 +239,11 @@
             this.lblViewMeta.BackColor = System.Drawing.Color.White;
             this.lblViewMeta.Font = new System.Drawing.Font("Segoe UI", 8.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblViewMeta.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(108)))));
-            this.lblViewMeta.Location = new System.Drawing.Point(532, 331);
+            this.lblViewMeta.Location = new System.Drawing.Point(372, 333);
             this.lblViewMeta.Name = "lblViewMeta";
-            this.lblViewMeta.Size = new System.Drawing.Size(217, 15);
+            this.lblViewMeta.Size = new System.Drawing.Size(208, 15);
             this.lblViewMeta.TabIndex = 8;
-            this.lblViewMeta.Text = "Monthly view  ·  Category filter  ·  Delete";
+            this.lblViewMeta.Text = "Month view  ·  Category filter  ·  Delete";
             this.lblViewMeta.UseMnemonic = false;
             // 
             // btnViewExpenses
@@ -252,13 +255,81 @@
             this.btnViewExpenses.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnViewExpenses.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F);
             this.btnViewExpenses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(61)))), ((int)(((byte)(51)))));
-            this.btnViewExpenses.Location = new System.Drawing.Point(532, 370);
+            this.btnViewExpenses.Location = new System.Drawing.Point(372, 370);
             this.btnViewExpenses.Name = "btnViewExpenses";
-            this.btnViewExpenses.Size = new System.Drawing.Size(386, 52);
+            this.btnViewExpenses.Size = new System.Drawing.Size(236, 52);
             this.btnViewExpenses.TabIndex = 1;
             this.btnViewExpenses.Text = "View expenses";
             this.btnViewExpenses.UseVisualStyleBackColor = false;
             this.btnViewExpenses.Click += new System.EventHandler(this.btnViewExpenses_Click);
+            // 
+            // lblSummaryKicker
+            // 
+            this.lblSummaryKicker.AutoSize = true;
+            this.lblSummaryKicker.BackColor = System.Drawing.Color.White;
+            this.lblSummaryKicker.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSummaryKicker.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(146)))), ((int)(((byte)(100)))), ((int)(((byte)(24)))));
+            this.lblSummaryKicker.Location = new System.Drawing.Point(740, 180);
+            this.lblSummaryKicker.Name = "lblSummaryKicker";
+            this.lblSummaryKicker.Size = new System.Drawing.Size(111, 13);
+            this.lblSummaryKicker.TabIndex = 12;
+            this.lblSummaryKicker.Text = "SPENDING INSIGHTS";
+            this.lblSummaryKicker.UseMnemonic = false;
+            // 
+            // lblSummaryTitle
+            // 
+            this.lblSummaryTitle.AutoSize = true;
+            this.lblSummaryTitle.BackColor = System.Drawing.Color.White;
+            this.lblSummaryTitle.Font = new System.Drawing.Font("Georgia", 13.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSummaryTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(27)))), ((int)(((byte)(37)))), ((int)(((byte)(32)))));
+            this.lblSummaryTitle.Location = new System.Drawing.Point(739, 194);
+            this.lblSummaryTitle.Name = "lblSummaryTitle";
+            this.lblSummaryTitle.Size = new System.Drawing.Size(184, 21);
+            this.lblSummaryTitle.TabIndex = 13;
+            this.lblSummaryTitle.Text = "Monthly Summary";
+            this.lblSummaryTitle.UseMnemonic = false;
+            // 
+            // lblSummaryDescription
+            // 
+            this.lblSummaryDescription.BackColor = System.Drawing.Color.White;
+            this.lblSummaryDescription.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSummaryDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(108)))));
+            this.lblSummaryDescription.Location = new System.Drawing.Point(684, 242);
+            this.lblSummaryDescription.Name = "lblSummaryDescription";
+            this.lblSummaryDescription.Size = new System.Drawing.Size(236, 68);
+            this.lblSummaryDescription.TabIndex = 14;
+            this.lblSummaryDescription.Text = "See your monthly total, category breakdown, and change from last month.";
+            this.lblSummaryDescription.UseMnemonic = false;
+            // 
+            // lblSummaryMeta
+            // 
+            this.lblSummaryMeta.AutoSize = true;
+            this.lblSummaryMeta.BackColor = System.Drawing.Color.White;
+            this.lblSummaryMeta.Font = new System.Drawing.Font("Segoe UI", 8.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSummaryMeta.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(115)))), ((int)(((byte)(108)))));
+            this.lblSummaryMeta.Location = new System.Drawing.Point(684, 333);
+            this.lblSummaryMeta.Name = "lblSummaryMeta";
+            this.lblSummaryMeta.Size = new System.Drawing.Size(152, 15);
+            this.lblSummaryMeta.TabIndex = 15;
+            this.lblSummaryMeta.Text = "Total  ·  Breakdown  ·  Trend";
+            this.lblSummaryMeta.UseMnemonic = false;
+            // 
+            // btnMonthlySummary
+            // 
+            this.btnMonthlySummary.AccessibleName = "Monthly Summary";
+            this.btnMonthlySummary.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
+            this.btnMonthlySummary.BackColor = System.Drawing.Color.White;
+            this.btnMonthlySummary.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMonthlySummary.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMonthlySummary.Font = new System.Drawing.Font("Segoe UI Semibold", 10.5F);
+            this.btnMonthlySummary.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(61)))), ((int)(((byte)(51)))));
+            this.btnMonthlySummary.Location = new System.Drawing.Point(684, 370);
+            this.btnMonthlySummary.Name = "btnMonthlySummary";
+            this.btnMonthlySummary.Size = new System.Drawing.Size(236, 52);
+            this.btnMonthlySummary.TabIndex = 2;
+            this.btnMonthlySummary.Text = "Monthly Summary";
+            this.btnMonthlySummary.UseVisualStyleBackColor = false;
+            this.btnMonthlySummary.Click += new System.EventHandler(this.btnMonthlySummary_Click);
             // 
             // lblSessionTitle
             // 
@@ -298,7 +369,7 @@
             this.btnLogout.Location = new System.Drawing.Point(784, 497);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(136, 46);
-            this.btnLogout.TabIndex = 2;
+            this.btnLogout.TabIndex = 3;
             this.btnLogout.Text = "Log out";
             this.btnLogout.UseVisualStyleBackColor = false;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
@@ -326,6 +397,11 @@
             this.Controls.Add(this.btnLogout);
             this.Controls.Add(this.lblSessionDescription);
             this.Controls.Add(this.lblSessionTitle);
+            this.Controls.Add(this.btnMonthlySummary);
+            this.Controls.Add(this.lblSummaryMeta);
+            this.Controls.Add(this.lblSummaryDescription);
+            this.Controls.Add(this.lblSummaryTitle);
+            this.Controls.Add(this.lblSummaryKicker);
             this.Controls.Add(this.btnViewExpenses);
             this.Controls.Add(this.lblViewMeta);
             this.Controls.Add(this.lblViewDescription);
@@ -369,6 +445,11 @@
         private System.Windows.Forms.Label lblViewDescription;
         private System.Windows.Forms.Label lblViewMeta;
         private ExpensesTracker.Controls.SecondaryButton btnViewExpenses;
+        private System.Windows.Forms.Label lblSummaryKicker;
+        private System.Windows.Forms.Label lblSummaryTitle;
+        private System.Windows.Forms.Label lblSummaryDescription;
+        private System.Windows.Forms.Label lblSummaryMeta;
+        private ExpensesTracker.Controls.SecondaryButton btnMonthlySummary;
         private System.Windows.Forms.Label lblSessionTitle;
         private System.Windows.Forms.Label lblSessionDescription;
         private ExpensesTracker.Controls.SecondaryButton btnLogout;
